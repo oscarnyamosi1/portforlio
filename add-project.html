@@ -1,314 +1,324 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Add Project — Oscar Nyamosi Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #0a0f1e; --bg2: #0d1525; --surface: #111827; --card: #141d2f;
-      --border: #1e2d45; --fg: #e8edf5; --fg-muted: #8b9ab2;
-      --primary: #38bdf8; --secondary: #6366f1; --success: #10b981;
-      --danger: #f43f5e; --radius: 14px;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--fg); min-height: 100vh; padding: 0; }
-    a { color: var(--primary); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Manage projects — Oscar Nyamosi</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b7a5a'/><text y='.86em' font-size='46' font-family='Arial' font-weight='bold' fill='%23fff' x='18'>ON</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  try { var _t = localStorage.getItem("on-theme"); if (_t === "light" || _t === "dark") document.documentElement.setAttribute("data-theme", _t); } catch (e) {}
+</script>
+<style>
+:root{
+  --font-sans:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --desk:#111212;--w1:#191b1a;--w2:#1f2221;--win:#1c1c1e;--surface:#262628;--surface-raised:#2c2c2f;--surface-muted:#2d2d30;--sidebar:rgba(32,33,33,.96);
+  --text-primary:#f2f2f0;--text-secondary:#a6a8a2;--border:rgba(255,255,255,.10);
+  --accent:#3ecf9e;--accent-text:#06241a;--accent-soft:rgba(62,207,158,.14);--focus-ring:#3ecf9e;
+  --success:#4cd08a;--warning:#f0b050;--danger:#ff8f85;--r-s:8px;--r-m:12px;--r-l:18px;--motion:180ms;
+  --win-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 70px rgba(0,0,0,.6);color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --desk:#dfe4d3;--w1:#cfd7c1;--w2:#e8ebdd;--win:#faf9f5;--surface:#fff;--surface-raised:#fff;--surface-muted:#efeee8;--sidebar:rgba(228,233,220,.94);
+  --text-primary:#1d1d1b;--text-secondary:#5f625a;--border:rgba(0,0,0,.09);
+  --accent:#0b7a5a;--accent-text:#fff;--accent-soft:rgba(11,122,90,.11);--focus-ring:#0b7a5a;--success:#1a7f4b;--warning:#a86400;--danger:#c2362b;
+  --win-shadow:0 0 0 1px rgba(0,0,0,.12),0 24px 70px rgba(40,50,30,.28);color-scheme:light}}
+:root[data-theme="light"]{
+  --desk:#dfe4d3;--w1:#cfd7c1;--w2:#e8ebdd;--win:#faf9f5;--surface:#fff;--surface-raised:#fff;--surface-muted:#efeee8;--sidebar:rgba(228,233,220,.94);
+  --text-primary:#1d1d1b;--text-secondary:#5f625a;--border:rgba(0,0,0,.09);
+  --accent:#0b7a5a;--accent-text:#fff;--accent-soft:rgba(11,122,90,.11);--focus-ring:#0b7a5a;--success:#1a7f4b;--warning:#a86400;--danger:#c2362b;
+  --win-shadow:0 0 0 1px rgba(0,0,0,.12),0 24px 70px rgba(40,50,30,.28);color-scheme:light}
 
-    header {
-      background: rgba(13,21,37,0.95); backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border); padding: 16px 24px;
-      display: flex; align-items: center; justify-content: space-between;
-      position: sticky; top: 0; z-index: 10;
-    }
-    .header-logo { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; }
-    .logo-icon { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #38bdf8, #6366f1); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: #0a0f1e; }
-    .back-link { font-size: 14px; color: var(--fg-muted); display: flex; align-items: center; gap: 6px; }
-    .back-link:hover { color: var(--primary); text-decoration: none; }
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--desk);color:var(--text-primary);font-family:var(--font-sans);font-size:.9375rem;line-height:1.6;-webkit-font-smoothing:antialiased;font-synthesis:none;min-height:100vh}
+h1{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:0 0 6px}
+h2{font-size:1.125rem;font-weight:600;letter-spacing:-.015em;margin:0 0 6px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;border-radius:var(--r-s)}
+.wall{position:fixed;inset:0;z-index:0;pointer-events:none}.wall svg{width:100%;height:100%}
+.wall .a{fill:var(--w1)}.wall .b{fill:var(--w2)}
 
-    .page { max-width: 900px; margin: 0 auto; padding: 40px 24px; }
-    .page-title { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
-    .page-subtitle { font-size: 15px; color: var(--fg-muted); margin-bottom: 40px; }
+.mb{position:fixed;top:0;left:0;right:0;height:28px;z-index:60;display:flex;align-items:center;gap:8px;padding:0 12px;background:rgba(22,23,23,.78);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);font-size:.8125rem;font-weight:500}
+:root[data-theme="light"] .mb,:root:not([data-theme="dark"]) .mb{}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .mb{background:rgba(238,241,230,.82)}}
+:root[data-theme="light"] .mb{background:rgba(238,241,230,.82)}
+.mb a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:5px}
+.mb a:hover{background:var(--surface-muted)}
+.mb .app{font-weight:700}.mb .sp{flex:1}
 
-    .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
-    .tab { padding: 10px 20px; border-radius: 8px 8px 0 0; font-size: 14px; font-weight: 600; cursor: pointer; color: var(--fg-muted); border: none; background: none; transition: color 0.2s; }
-    .tab.active { color: var(--primary); border-bottom: 2px solid var(--primary); }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+.win{position:fixed;top:38px;left:14px;right:14px;bottom:14px;background:var(--win);border-radius:14px;box-shadow:var(--win-shadow);display:flex;flex-direction:column;overflow:hidden;z-index:10}
+.tl{position:absolute;left:14px;top:14px;display:flex;gap:8px;z-index:5}
+.tl span{width:13px;height:13px;border-radius:50%}
+.tl .r{background:#ff5f57}.tl .y{background:#febc2e}.tl .g{background:#28c840}
+.tb{height:52px;display:flex;align-items:center;gap:12px;padding:0 16px 0 78px;border-bottom:1px solid var(--border);flex:none}
+.tb .title{font-weight:600;font-size:.9375rem}
+.tb .sp{flex:1}
+.tb a.back{color:var(--text-secondary);font-size:.875rem;display:inline-flex;align-items:center;min-height:34px;padding:0 10px;border-radius:var(--r-s)}
+.tb a.back:hover{background:var(--surface-muted);color:var(--text-primary);text-decoration:none}
+.ib{width:34px;height:34px;border:0;background:none;border-radius:var(--r-s);color:var(--text-secondary);font-size:1rem;display:grid;place-items:center}
+.ib:hover{background:var(--surface-muted);color:var(--text-primary)}
 
-    .form-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .form-group { display: flex; flex-direction: column; gap: 7px; }
-    .form-group.full { grid-column: 1 / -1; }
-    label { font-size: 13px; font-weight: 600; color: var(--fg-muted); }
-    input, textarea, select {
-      background: #0d1525; border: 1px solid var(--border); border-radius: 10px;
-      padding: 11px 14px; font-size: 14px; color: var(--fg); outline: none;
-      font-family: inherit; transition: border-color 0.2s;
-      width: 100%;
-    }
-    input:focus, textarea:focus, select:focus { border-color: var(--primary); }
-    textarea { resize: vertical; min-height: 100px; }
-    .form-hint { font-size: 12px; color: var(--fg-muted); margin-top: 4px; }
-    .toggle-wrap { display: flex; align-items: center; gap: 12px; }
-    .toggle { position: relative; width: 44px; height: 24px; }
-    .toggle input { opacity: 0; width: 0; height: 0; }
-    .toggle-slider {
-      position: absolute; inset: 0; border-radius: 12px;
-      background: var(--border); cursor: pointer; transition: background 0.2s;
-    }
-    .toggle-slider::before {
-      content: ''; position: absolute; width: 18px; height: 18px; border-radius: 50%;
-      background: white; top: 3px; left: 3px; transition: transform 0.2s;
-    }
-    .toggle input:checked + .toggle-slider { background: var(--primary); }
-    .toggle input:checked + .toggle-slider::before { transform: translateX(20px); }
+.body{flex:1;overflow:auto;padding:28px 32px 40px}
+.wrap{max-width:860px;margin:0 auto}
+.lead{color:var(--text-secondary);margin:0 0 22px}
 
-    .btn { padding: 12px 24px; border-radius: 10px; font-size: 14px; font-weight: 600; border: none; cursor: pointer; font-family: inherit; transition: all 0.2s; }
-    .btn-primary-full { background: linear-gradient(135deg, #38bdf8, #6366f1); color: #0a0f1e; box-shadow: 0 4px 16px rgba(56,189,248,0.3); width: 100%; margin-top: 24px; font-size: 15px; padding: 14px; }
-    .btn-primary-full:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(56,189,248,0.4); }
-    .btn-danger { background: rgba(244,63,94,0.1); border: 1px solid rgba(244,63,94,0.3); color: var(--danger); padding: 7px 14px; font-size: 13px; border-radius: 8px; }
-    .btn-danger:hover { background: rgba(244,63,94,0.2); }
+.tabs{display:inline-flex;gap:2px;padding:3px;background:var(--surface-muted);border-radius:var(--r-m);border:1px solid var(--border);margin-bottom:22px;flex-wrap:wrap}
+.tab{border:0;background:transparent;min-height:34px;padding:0 14px;border-radius:var(--r-s);font-weight:500;font-size:.875rem;color:var(--text-secondary)}
+.tab[aria-selected="true"]{background:var(--surface-raised);color:var(--text-primary);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.panel[hidden]{display:none}
 
-    #toast {
-      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
-      background: var(--success); color: white; padding: 14px 28px; border-radius: 12px;
-      font-size: 14px; font-weight: 600; z-index: 100; transition: transform 0.3s;
-      box-shadow: 0 8px 24px rgba(16,185,129,0.4);
-    }
-    #toast.show { transform: translateX(-50%) translateY(0); }
-    #toast.error { background: var(--danger); box-shadow: 0 8px 24px rgba(244,63,94,0.4); }
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-l);padding:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.full{grid-column:1/-1}
+label{display:block;font-size:.8125rem;font-weight:600;margin-bottom:6px}
+.hint{font-size:.75rem;color:var(--text-secondary);margin-top:5px}
+input[type=text],input[type=url],textarea{width:100%;border:1px solid var(--border);background:var(--surface-muted);border-radius:var(--r-m);padding:10px 12px;min-height:40px;transition:border-color var(--motion)}
+input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+.switch{display:flex;align-items:center;gap:10px;font-size:.875rem;color:var(--text-secondary);min-height:40px}
+.switch input{width:38px;height:22px;accent-color:var(--accent);cursor:pointer}
 
-    .projects-list { display: flex; flex-direction: column; gap: 16px; }
-    .project-list-item {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 20px; display: flex; gap: 16px; align-items: center;
-    }
-    .project-list-img { width: 80px; height: 56px; border-radius: 8px; object-fit: cover; flex-shrink: 0; background: var(--border); }
-    .project-list-info { flex: 1; min-width: 0; }
-    .project-list-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
-    .project-list-techs { font-size: 12px; color: var(--fg-muted); }
-    .project-list-source { font-size: 12px; color: var(--primary); margin-top: 2px; }
-    .project-list-actions { display: flex; gap: 8px; flex-shrink: 0; }
-    .empty-state { text-align: center; padding: 60px 20px; color: var(--fg-muted); }
-    .empty-state .empty-icon { font-size: 48px; margin-bottom: 16px; }
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 16px;border-radius:var(--r-m);border:1px solid var(--border);background:var(--surface);font-weight:500;font-size:.875rem;text-decoration:none}
+.btn:hover{background:var(--surface-muted);text-decoration:none}
+.btn.primary{background:var(--accent);color:var(--accent-text);border-color:transparent}
+.btn.primary:hover{opacity:.92;background:var(--accent)}
+.btn.danger{color:var(--danger)}
+.btn.sm{min-height:32px;padding:0 12px;font-size:.8125rem}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 
-    .json-section { margin-top: 24px; }
-    .json-block {
-      background: #060d18; border: 1px solid var(--border); border-radius: 10px;
-      padding: 20px; font-family: 'Courier New', monospace; font-size: 13px;
-      color: #7dd3fc; line-height: 1.6; overflow-x: auto; white-space: pre-wrap;
-    }
-    .json-instructions { background: rgba(56,189,248,0.05); border: 1px solid rgba(56,189,248,0.15); border-radius: 10px; padding: 20px; margin-bottom: 24px; }
-    .json-instructions h3 { font-size: 15px; font-weight: 700; margin-bottom: 10px; color: var(--primary); }
-    .json-instructions ol { padding-left: 20px; font-size: 14px; color: var(--fg-muted); line-height: 2; }
-    .json-instructions code { background: rgba(56,189,248,0.1); color: var(--primary); padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+.list{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-m);padding:10px}
+.item img{width:96px;height:60px;object-fit:cover;border-radius:var(--r-s);background:var(--surface-muted)}
+.item b{font-weight:600;font-size:.9375rem}
+.item small{display:block;color:var(--text-secondary);font-size:.75rem}
+.pill{font-size:.6875rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.confirm{display:inline-flex;gap:6px}
+.empty{padding:30px;text-align:center;color:var(--text-secondary)}
 
-    @media (max-width: 640px) {
-      .form-grid { grid-template-columns: 1fr; }
-      .form-group.full { grid-column: 1; }
-      .project-list-item { flex-direction: column; align-items: flex-start; }
-      .project-list-img { width: 100%; height: 140px; }
-    }
-  </style>
+pre{margin:0;background:var(--surface-muted);border:1px solid var(--border);border-radius:var(--r-m);padding:14px;font:.8125rem/1.55 ui-monospace,Menlo,Consolas,monospace;overflow:auto;white-space:pre;color:var(--text-primary)}
+.steps{margin:0 0 18px;padding-left:20px;color:var(--text-secondary)}
+.steps li{margin-bottom:6px}
+code{font:.8125rem ui-monospace,Menlo,Consolas,monospace;background:var(--surface-muted);padding:1px 6px;border-radius:5px}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,8px);background:var(--surface-raised);border:1px solid var(--border);box-shadow:var(--win-shadow);padding:8px 16px;border-radius:999px;font-size:.8125rem;font-weight:500;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:120}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.err{color:var(--danger)}
+
+@media(max-width:820px){
+  .win{top:36px;left:8px;right:8px;bottom:8px;border-radius:12px}
+  .body{padding:20px 16px 32px}
+  .grid{grid-template-columns:1fr}
+  .tb{padding-left:78px}
+  .mb .hide-sm{display:none}
+}
+@media(max-width:520px){.item{grid-template-columns:72px 1fr}.item img{width:72px;height:48px}.item .btnwrap{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
+<div class="wall" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><circle class="a" cx="180" cy="120" r="320"/><ellipse class="b" cx="1050" cy="160" rx="360" ry="220"/><path class="a" d="M0 800V560Q300 420 620 560T1200 520V800Z"/><circle class="b" cx="900" cy="700" r="200"/></svg></div>
 
-<header>
-  <div class="header-logo">
-    <div class="logo-icon">ON</div>
-    Portfolio Admin
-  </div>
-  <a href="/" class="back-link">← Back to Portfolio</a>
-</header>
-
-<div class="page">
-  <div class="page-title">Manage Projects</div>
-  <div class="page-subtitle">Add, view, and remove portfolio projects. Projects added here are saved in your browser and displayed on the portfolio.</div>
-
-  <div class="tabs">
-    <button class="tab active" data-tab="add">➕ Add Project</button>
-    <button class="tab" data-tab="manage">📋 Manage Projects</button>
-    <button class="tab" data-tab="json">📄 JSON Guide</button>
-  </div>
-
-  <!-- ADD TAB -->
-  <div class="tab-panel active" id="tab-add">
-    <div class="form-card">
-      <form id="projectForm">
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="title">Project Title *</label>
-            <input type="text" id="title" placeholder="e.g. CloudOps Dashboard" required />
-          </div>
-          <div class="form-group">
-            <label for="image">Image URL</label>
-            <input type="url" id="image" placeholder="https://..." />
-            <div class="form-hint">Paste a direct image URL (Unsplash, Imgur, etc.)</div>
-          </div>
-          <div class="form-group full">
-            <label for="description">Description *</label>
-            <textarea id="description" placeholder="Describe what the project does, what problem it solves, and key features..." required></textarea>
-          </div>
-          <div class="form-group">
-            <label for="github">GitHub URL *</label>
-            <input type="url" id="github" placeholder="https://github.com/you/project" required />
-          </div>
-          <div class="form-group">
-            <label for="demo">Live Demo URL</label>
-            <input type="url" id="demo" placeholder="https://yourproject.vercel.app" />
-          </div>
-          <div class="form-group full">
-            <label for="technologies">Technologies (comma-separated) *</label>
-            <input type="text" id="technologies" placeholder="Django, React, PostgreSQL, Docker, AWS" required />
-            <div class="form-hint">Separate each technology with a comma</div>
-          </div>
-          <div class="form-group">
-            <label>Mark as Featured</label>
-            <div class="toggle-wrap">
-              <label class="toggle">
-                <input type="checkbox" id="featured" />
-                <span class="toggle-slider"></span>
-              </label>
-              <span style="font-size:14px;color:var(--fg-muted)">Show featured badge</span>
-            </div>
-          </div>
-        </div>
-        <button type="submit" class="btn btn-primary-full">➕ Add Project to Portfolio</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- MANAGE TAB -->
-  <div class="tab-panel" id="tab-manage">
-    <div id="projectsList"></div>
-  </div>
-
-  <!-- JSON GUIDE TAB -->
-  <div class="tab-panel" id="tab-json">
-    <div class="json-instructions">
-      <h3>📄 How to Add Projects via Code (projects-data.js)</h3>
-      <ol>
-        <li>Open the file <code>projects-data.js</code> in your editor</li>
-        <li>Copy the template below and paste it into the <code>PROJECTS_DATA</code> array</li>
-        <li>Fill in your project details and save the file</li>
-        <li>The project will appear automatically on the portfolio</li>
-      </ol>
-    </div>
-    <div class="json-section">
-      <div style="font-size:14px;font-weight:600;margin-bottom:10px;color:var(--fg-muted)">Project Template</div>
-      <div class="json-block">{
-  id: 7,                        // Unique number (increment from last)
-  title: "Your Project Name",
-  description: "A clear description of what the project does, the problem it solves, and key features. Keep it 2-3 sentences.",
-  image: "https://images.unsplash.com/photo-XXXX?w=800&q=80",
-  technologies: ["Django", "React", "PostgreSQL", "Docker"],
-  github: "https://github.com/oscarnyamosi/your-project",
-  demo: "https://your-project-demo.com",
-  featured: true   // Set to false if not featured
-}</div>
-    </div>
-    <div class="json-section" style="margin-top:24px">
-      <div style="font-size:14px;font-weight:600;margin-bottom:10px;color:var(--fg-muted)">Full projects-data.js Preview</div>
-      <div class="json-block" id="jsonPreview"></div>
-    </div>
-  </div>
+<div class="mb" role="banner">
+  <span class="app">Oscar Nyamosi</span>
+  <a href="index.html">Portfolio</a>
+  <span class="sp"></span>
+  <a href="cv.docx" download class="hide-sm">Download CV</a>
 </div>
 
-<div id="toast"></div>
+<div class="win">
+  <div class="tl" aria-hidden="true"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+  <div class="tb">
+    <a class="back" href="index.html">← Portfolio</a>
+    <span class="title">Manage projects</span>
+    <span class="sp"></span>
+    <button class="ib" id="themeBtn" type="button" aria-label="Switch appearance"></button>
+  </div>
+
+  <main class="body">
+    <div class="wrap">
+      <h1>Manage projects</h1>
+      <p class="lead">Projects you add here are saved in this browser and show on your portfolio. To publish a project to every device, copy its entry into <code>projects-data.js</code>.</p>
+
+      <div class="tabs" role="tablist" aria-label="Project tools">
+        <button class="tab" role="tab" type="button" data-tab="add" aria-selected="true">Add project</button>
+        <button class="tab" role="tab" type="button" data-tab="manage" aria-selected="false">Manage</button>
+        <button class="tab" role="tab" type="button" data-tab="code" aria-selected="false">Code entry</button>
+      </div>
+
+      <!-- ADD -->
+      <section class="panel card" id="tab-add" role="tabpanel">
+        <form id="projectForm" novalidate>
+          <div class="grid">
+            <div><label for="title">Project title *</label><input type="text" id="title" placeholder="e.g. CloudOps Dashboard" required></div>
+            <div><label for="image">Image URL</label><input type="url" id="image" placeholder="https://…"><div class="hint">A direct image link. Leave empty for a default image.</div></div>
+            <div class="full"><label for="description">Description *</label><textarea id="description" placeholder="What the project does, the problem it solves, and key features." required></textarea></div>
+            <div><label for="github">GitHub URL *</label><input type="url" id="github" placeholder="https://github.com/you/project" required></div>
+            <div><label for="demo">Live demo URL</label><input type="url" id="demo" placeholder="https://yourproject.vercel.app"></div>
+            <div class="full"><label for="technologies">Technologies *</label><input type="text" id="technologies" placeholder="Django, React, PostgreSQL, Docker" required><div class="hint">Separate each technology with a comma.</div></div>
+            <div class="full"><label class="switch" style="margin:0"><input type="checkbox" id="featured"> Show in the Featured section</label></div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" type="submit">Save to this browser</button>
+            <button class="btn" type="button" id="copyEntry">Copy code entry</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- MANAGE -->
+      <section class="panel card" id="tab-manage" role="tabpanel" hidden>
+        <div class="list" id="list"></div>
+      </section>
+
+      <!-- CODE -->
+      <section class="panel card" id="tab-code" role="tabpanel" hidden>
+        <h2>Publish a project everywhere</h2>
+        <ol class="steps">
+          <li>Fill in the Add project form and choose <b>Copy code entry</b>.</li>
+          <li>Open <code>projects-data.js</code> and paste the entry inside the <code>PROJECTS_DATA</code> array.</li>
+          <li>Save and redeploy. The project appears on every device.</li>
+        </ol>
+        <pre id="codeOut">// Fill in the form and copy an entry</pre>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="projects-data.js"></script>
 <script>
-  // Tabs
-  document.querySelectorAll('.tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      tab.classList.add('active');
-      document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
-      if (tab.dataset.tab === 'manage') renderList();
-      if (tab.dataset.tab === 'json') renderJson();
+(function(){
+  "use strict";
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var root = document.documentElement;
+  var FALLBACK = "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&q=80";
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  /* theme */
+  function isDark(){ var t = root.getAttribute("data-theme"); return t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches; }
+  function syncTheme(){ var d = isDark(); var b = $("#themeBtn"); b.textContent = d ? "☀" : "☾"; b.setAttribute("aria-label", d ? "Switch to light appearance" : "Switch to dark appearance"); }
+  $("#themeBtn").addEventListener("click", function(){ var m = isDark() ? "light" : "dark"; root.setAttribute("data-theme", m); store("on-theme", m); syncTheme(); });
+  syncTheme();
+
+  /* toast */
+  var toastEl = $("#toast"), tt;
+  function toast(msg, err){
+    toastEl.textContent = msg; toastEl.className = "toast show" + (err ? " err" : "");
+    clearTimeout(tt); tt = setTimeout(function(){ toastEl.classList.remove("show"); }, 2600);
+  }
+
+  /* tabs */
+  $$(".tab").forEach(function(t){
+    t.addEventListener("click", function(){
+      $$(".tab").forEach(function(x){ x.setAttribute("aria-selected", x === t ? "true" : "false"); });
+      $$(".panel").forEach(function(p){ p.hidden = p.id !== "tab-" + t.dataset.tab; });
+      if (t.dataset.tab === "manage") renderList();
+      if (t.dataset.tab === "code") renderCode();
     });
   });
 
-  function showToast(msg, error = false) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.className = error ? 'error show' : 'show';
-    setTimeout(() => t.classList.remove('show'), 3000);
-  }
+  function stored(){ try { var a = JSON.parse(store("portfolio_projects") || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function base(){ return typeof PROJECTS_DATA !== "undefined" ? PROJECTS_DATA : []; }
 
-  function getStored() {
-    const s = localStorage.getItem('portfolio_projects');
-    return s ? JSON.parse(s) : [];
-  }
-
-  function saveStored(arr) {
-    localStorage.setItem('portfolio_projects', JSON.stringify(arr));
-  }
-
-  // Add project form
-  document.getElementById('projectForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const techs = document.getElementById('technologies').value.split(',').map(t => t.trim()).filter(Boolean);
-    if (techs.length === 0) { showToast('Please enter at least one technology.', true); return; }
-    const stored = getStored();
-    const maxId = Math.max(0, ...PROJECTS_DATA.map(p => p.id), ...stored.map(p => p.id));
-    const project = {
+  function buildEntry(){
+    var techs = $("#technologies").value.split(",").map(function(t){ return t.trim(); }).filter(Boolean);
+    var gh = $("#github").value.trim();
+    var maxId = Math.max.apply(null, [0].concat(base().map(function(p){ return p.id; }), stored().map(function(p){ return p.id; })));
+    return {
       id: maxId + 1,
-      title: document.getElementById('title').value.trim(),
-      description: document.getElementById('description').value.trim(),
-      image: document.getElementById('image').value.trim() || 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&q=80',
+      title: $("#title").value.trim(),
+      description: $("#description").value.trim(),
+      image: $("#image").value.trim() || FALLBACK,
       technologies: techs,
-      github: document.getElementById('github').value.trim(),
-      demo: document.getElementById('demo').value.trim() || document.getElementById('github').value.trim(),
-      featured: document.getElementById('featured').checked
+      github: gh,
+      demo: $("#demo").value.trim() || gh,
+      featured: $("#featured").checked
     };
-    stored.push(project);
-    saveStored(stored);
-    e.target.reset();
-    showToast('✅ Project added successfully!');
+  }
+  function entryToJs(p){
+    return "  {\n" +
+      "    id: " + p.id + ",\n" +
+      "    title: " + JSON.stringify(p.title) + ",\n" +
+      "    description: " + JSON.stringify(p.description) + ",\n" +
+      "    image: " + JSON.stringify(p.image) + ",\n" +
+      "    technologies: " + JSON.stringify(p.technologies) + ",\n" +
+      "    github: " + JSON.stringify(p.github) + ",\n" +
+      "    demo: " + JSON.stringify(p.demo) + ",\n" +
+      "    featured: " + p.featured + "\n  }";
+  }
+  function valid(){
+    if (!$("#title").value.trim()) { toast("Enter a project title.", true); $("#title").focus(); return false; }
+    if (!$("#description").value.trim()) { toast("Add a short description.", true); $("#description").focus(); return false; }
+    if (!/^https?:\/\//.test($("#github").value.trim())) { toast("GitHub link must start with https://", true); $("#github").focus(); return false; }
+    if (!$("#technologies").value.split(",").some(function(t){ return t.trim(); })) { toast("Add at least one technology.", true); $("#technologies").focus(); return false; }
+    return true;
+  }
+
+  $("#projectForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (!valid()) return;
+    var list = stored(); list.push(buildEntry());
+    if (!store("portfolio_projects", JSON.stringify(list))) { toast("Could not save in this browser. Use Copy code entry.", true); return; }
+    this.reset(); toast("Saved. It now appears on your portfolio in this browser.");
   });
 
-  // Manage list
-  function renderList() {
-    const stored = getStored();
-    const all = [...PROJECTS_DATA.map(p => ({...p, _source: 'default'})), ...stored.map(p => ({...p, _source: 'custom'}))];
-    const listEl = document.getElementById('projectsList');
-    if (all.length === 0) {
-      listEl.innerHTML = '<div class="empty-state"><div class="empty-icon">📭</div><p>No projects yet. Add your first one!</p></div>';
-      return;
+  function copyText(text){
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function(res, rej){
+      var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      ta.remove(); ok ? res() : rej(new Error("copy failed"));
+    });
+  }
+  $("#copyEntry").addEventListener("click", function(){
+    if (!valid()) return;
+    var js = entryToJs(buildEntry());
+    copyText(js).then(function(){ toast("Entry copied. Paste it into projects-data.js."); }, function(){ toast("Copy blocked. Select the text in the Code entry tab.", true); });
+    $("#codeOut").textContent = js;
+  });
+
+  /* manage: two-step remove (no browser confirm box) */
+  function renderList(){
+    var st = stored(), list = $("#list");
+    var all = base().map(function(p){ return { p: p, src: "built" }; }).concat(st.map(function(p){ return { p: p, src: "custom" }; }));
+    if (!all.length) { list.innerHTML = '<div class="empty">No projects yet.</div>'; return; }
+    list.innerHTML = all.map(function(x){
+      var p = x.p;
+      var action = x.src === "custom"
+        ? '<span class="confirm"><button class="btn sm danger" type="button" data-act="ask" data-id="' + p.id + '">Remove</button></span>'
+        : '<span class="pill">In projects-data.js</span>';
+      return '<div class="item"><img src="' + esc(p.image || FALLBACK) + '" alt="" onerror="this.src=\'' + FALLBACK + '\'">' +
+        '<div><b>' + esc(p.title) + '</b>' + (p.featured ? ' <span class="pill">Featured</span>' : '') +
+        '<small>' + esc((p.technologies || []).join(" · ")) + '</small>' +
+        '<small>' + (x.src === "custom" ? "Saved in this browser" : "Built-in") + '</small></div>' +
+        '<div class="btnwrap">' + action + '</div></div>';
+    }).join("");
+  }
+  $("#list").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-act]"); if (!b) return;
+    var wrap = b.parentElement, id = +b.getAttribute("data-id");
+    if (b.dataset.act === "ask") {
+      wrap.innerHTML = '<button class="btn sm danger" type="button" data-act="yes" data-id="' + id + '">Confirm remove</button> <button class="btn sm" type="button" data-act="no">Cancel</button>';
+    } else if (b.dataset.act === "no") {
+      renderList();
+    } else if (b.dataset.act === "yes") {
+      store("portfolio_projects", JSON.stringify(stored().filter(function(p){ return p.id !== id; })));
+      renderList(); toast("Project removed.");
     }
-    listEl.innerHTML = '<div class="projects-list">' + all.map(p => `
-      <div class="project-list-item">
-        <img class="project-list-img" src="${p.image}" alt="${p.title}" onerror="this.src='https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&q=80'" />
-        <div class="project-list-info">
-          <div class="project-list-title">${p.title} ${p.featured ? '⭐' : ''}</div>
-          <div class="project-list-techs">${p.technologies.join(' · ')}</div>
-          <div class="project-list-source">${p._source === 'default' ? '📁 Built-in project' : '✏️ Custom project'}</div>
-        </div>
-        <div class="project-list-actions">
-          ${p._source === 'custom' ? `<button class="btn btn-danger" onclick="deleteProject(${p.id})">🗑 Remove</button>` : '<span style="font-size:12px;color:var(--fg-muted)">Built-in</span>'}
-        </div>
-      </div>
-    `).join('') + '</div>';
-  }
+  });
 
-  function renderJson() {
-    const preview = document.getElementById('jsonPreview');
-    preview.textContent = JSON.stringify(PROJECTS_DATA, null, 2);
-  }
-
-  function deleteProject(id) {
-    if (!confirm('Remove this project from your portfolio?')) return;
-    const stored = getStored().filter(p => p.id !== id);
-    saveStored(stored);
-    renderList();
-    showToast('🗑️ Project removed.');
-  }
+  function renderCode(){ $("#codeOut").textContent = "// Fill in the Add project form, then choose Copy code entry.\n// Entries you save in this browser are listed below:\n\n" + stored().map(entryToJs).join(",\n\n"); }
+})();
 </script>
 </body>
 </html>
