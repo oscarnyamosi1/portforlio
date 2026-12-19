@@ -185,7 +185,13 @@ kbd{font:500 .6875rem var(--font-sans);padding:1px 6px;border-radius:5px;backgro
 .sub-title:first-of-type{margin-top:0}
 .proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
 .proj{padding:0;overflow:hidden;display:flex;flex-direction:column;transition:transform var(--motion),border-color var(--motion),box-shadow var(--motion)}
+.proj{position:relative;cursor:pointer}
 .proj:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.proj-open::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+.proj-links,.proj .badge{position:relative;z-index:2}
+.proj-links .btn{position:relative;z-index:2}
+.proj-open:focus-visible{outline:none}
+.proj:focus-within{border-color:var(--accent)}
 .proj.feat{grid-column:span 1}
 .proj-media{position:relative;aspect-ratio:16/10;background:var(--surface-muted);overflow:hidden}
 .proj-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
@@ -716,10 +722,11 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
   }
   function projectCard(p){
     var techs = (p.technologies || []).map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("");
+    var primary = p.demo || p.github || "";
     return '<article class="card proj reveal">' +
       '<div class="proj-media loading"><img src="' + esc(p.image || FALLBACK_IMG) + '" alt="Preview of ' + esc(p.title) + '" loading="lazy" decoding="async" data-fb="' + FALLBACK_IMG + '"></div>' +
       '<div class="proj-body">' +
-        '<div class="proj-head"><h3>' + esc(p.title) + '</h3>' + (p.featured ? '<span class="badge">Featured</span>' : '') + '</div>' +
+        '<div class="proj-head"><h3>' + (primary ? '<a class="proj-open" href="' + esc(primary) + '" target="_blank" rel="noopener noreferrer" aria-label="Open ' + esc(p.title) + '">' + esc(p.title) + '</a>' : esc(p.title)) + '</h3>' + (p.featured ? '<span class="badge">Featured</span>' : '') + '</div>' +
         '<p class="proj-desc">' + esc(p.description) + '</p>' +
         '<ul class="tags" aria-label="Technologies">' + techs + '</ul>' +
         '<div class="proj-links">' +
