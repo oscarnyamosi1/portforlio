@@ -1,61 +1,139 @@
+
 const PROJECTS_DATA = [
   {
     id: 1,
-    title: "CloudOps Dashboard",
-    description: "A full-featured cloud infrastructure management dashboard for monitoring servers, deployments, and system health in real time. Built with Django REST backend and React frontend.",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80",
-    technologies: ["Django", "React", "PostgreSQL", "Docker", "AWS"],
-    github: "https://github.com/oscarnyamosi1",
-    demo: "https://github.com/oscarnyamosi",
-    featured: false
+    title: "Jimarts Kenya",
+    description:
+      "A comprehensive digital platform for Jimarts Kenya, featuring business management solutions, online services, product management, POS functionality, customer loyalty and rewards, and digital commerce capabilities.",
+    image:
+      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Django",
+      "Python",
+      "REST API",
+      "SQLite",
+    ],
+    github: "https://github.com/oscarnyamosi1/jimartske",
+    demo: "https://jimarts.vercel.app",
+    featured: true,
   },
   {
     id: 2,
-    title: "AgriTech Platform",
-    description: "A smart agriculture platform that connects farmers with resources, market prices, and weather forecasts. Features interactive map views, data tables, and real-time analytics.",
-    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80",
-    technologies: ["Python", "Django", "React", "Leaflet.js", "REST API"],
+    title: "Benkiz Catering Company",
+    description:
+      "A professional catering and events business website designed to showcase catering services, event solutions, menus, and the company's brand while providing customers with an accessible online presence.",
+    image:
+      "https://images.unsplash.com/photo-1555244162-803834f70033?w=800&q=80",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "CSS",
+      "Responsive Design",
+    ],
     github: "https://github.com/oscarnyamosi1",
-    demo: "https://github.com/oscarnyamosi",
-    featured: false
+    demo: "https://benkiz.org",
+    featured: true,
   },
   {
     id: 3,
-    title: "Teacher Job Platform",
-    description: "A platform for teachers to find job vacancies in Kenya, with features for searching, filtering, and applying to teaching positions. Built with Django and React.",
-    technologies: ["Django","React", "JavaScript", "CSS3", "SQLite", "Lipia-Api"],
-    github: "https://github.com/oscarnyamosi1/kenya_teaching_vacancies/",
-    demo: "https://kenyateachers.vercel.app",
-    featured: true
+    title: "Benkiz Cakes",
+    description:
+      "An online cake business platform built to showcase cake products, promote bakery offerings, and allow customers to explore available products and connect with the business for orders.",
+    image:
+      "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&q=80",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Django",
+      "Python",
+      "REST API",
+      "Cloudinary",
+    ],
+    github: "https://github.com/oscarnyamosi1/benkizfrontend",
+    demo: "https://cakes.benkiz.org",
+    featured: true,
   },
   {
     id: 4,
-    title: "FinTrack — Investment Dashboard",
-    description: "A personal finance and investment tracking dashboard with portfolio analytics, transaction history, charts, and budget forecasting tools.",
-    image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&q=80",
-    technologies: ["React", "Node.js", "Chart.js", "PostgreSQL", "REST API"],
+    title: "Bakes by Lewwy",
+    description:
+      "A modern digital storefront for Bakes by Lewwy, designed to establish the bakery's online identity, showcase baked products, and provide customers with a convenient way to discover its offerings.",
+    image:
+      "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&q=80",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "CSS",
+      "Responsive Design",
+    ],
     github: "https://github.com/oscarnyamosi1",
-    demo: "https://github.com/oscarnyamosi",
-    featured: true
+    demo: "https://bakesbylewwy.vercel.app",
+    featured: false,
   },
   {
     id: 5,
-    title: "Bakery Management System and Online Shop",
-    description: "A comprehensive solution for managing a bakery business, including inventory control, order processing, and an online store for customers.",
-    image: "https://res.cloudinary.com/dw0l7b86h/image/upload/v1779807655/hero_vfml9n.jpg",
-    technologies: ["React", "D3.js", "AWS SDK", "WebSockets", "Django"],
-    github: "https://github.com/oscarnyamosi1/benkizfrontend",
-    demo: "https://benkiz.vercel.app",
-    featured: true
-  }
+    title: "Kenya Teachers",
+    description:
+      "A specialized teaching vacancies and recruitment platform connecting Kenyan teachers with employment opportunities. Features job discovery, advanced filtering, teacher profiles, applications, employer accounts, messaging, and subscription-based access.",
+    image:
+      "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&q=80",
+    technologies: [
+      "React",
+      "Django",
+      "Python",
+      "REST API",
+      "JavaScript",
+      "CSS3",
+      "SQLite",
+      "JWT Authentication",
+    ],
+    github:
+      "https://github.com/oscarnyamosi1/kenya_teaching_vacancies",
+    demo: "https://kenyateachers.vercel.app",
+    featured: true,
+  },
+  {
+    id: 6,
+    title: "Qweewpay",
+    description:
+      "A digital payments platform under the Qweewp ecosystem, designed to provide a foundation for streamlined payment experiences, digital transactions, and integrated business payment solutions.",
+    image:
+      "https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?w=800&q=80",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Python",
+      "Django",
+      "REST API",
+      "Payment Integration",
+    ],
+    github: "https://github.com/oscarnyamosi1",
+    demo: "https://qweewpay.flexr.live",
+    featured: true,
+  },
+  {
+    id: 7,
+    title: "Karuworks",
+    description:
+      "A professional digital platform for Karuworks, providing an online presence for its brand, services, and business offerings through a modern, responsive web experience.",
+    image:
+      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=800&q=80",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "CSS",
+      "Responsive Design",
+    ],
+    github: "https://github.com/oscarnyamosi1",
+    demo: "https://karuworks.com",
+    featured: true,
+  },
 ];
-// {
-//     id: 4,
-//     title: "Linux Automation Suite",
-//     description: "A collection of automation scripts for server provisioning, monitoring, log analysis, and deployment pipelines. Runs on any Linux distribution.",
-//     image: "https://images.unsplash.com/photo-1629654297299-c8506221ca97?w=800&q=80",
-//     technologies: ["Python", "Bash", "Linux", "Cron", "SSH"],
-//     github: "https://github.com/oscarnyamosi1",
-//     demo: "https://github.com/oscarnyamosi",
-//     featured: false
-//   },
