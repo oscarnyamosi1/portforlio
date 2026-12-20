@@ -225,6 +225,8 @@ kbd{font:500 .6875rem var(--font-sans);padding:1px 6px;border-radius:5px;backgro
 /* testimonials */
 .quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .quote p{color:var(--text-secondary);font-size:.9375rem;margin:0 0 16px}
+.sk{height:12px;border-radius:6px;background:var(--surface-muted);margin-bottom:10px;animation:pulse 1.1s ease-in-out infinite alternate}
+.sk-l{width:92%}.sk-s{width:42%;height:10px;margin-top:16px}
 .quote .who{display:flex;align-items:center;gap:10px}
 .quote .av{width:36px;height:36px;border-radius:50%;background:var(--surface-muted);border:1px solid var(--border);display:grid;place-items:center;font-size:.75rem;font-weight:700;color:var(--text-secondary)}
 .quote .who b{display:block;font-size:.875rem;font-weight:600}
@@ -521,14 +523,14 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
         </div>
       </section>
 
-      <!-- TESTIMONIALS (placeholders) -->
+      <!-- TESTIMONIALS (loaded from the Qweewp API; hidden if unavailable) -->
       <section id="testimonials" data-title="Testimonials">
         <div class="wrap">
-          <div class="sec-head reveal"><p class="kicker">Client feedback</p><h2>Testimonials</h2><p class="lead" id="testiLead">Placeholder entries until live testimonials load.</p></div>
-          <div class="quote-grid" id="quoteGrid">
-            <figure class="card quote reveal" style="margin:0"><span class="ph">Placeholder</span><p>“A short quote about how the project was delivered goes here.”</p><div class="who"><span class="av">CN</span><div><b>Client name</b><span>Company · Role</span></div></div></figure>
-            <figure class="card quote reveal" style="margin:0"><span class="ph">Placeholder</span><p>“A short quote about communication and reliability goes here.”</p><div class="who"><span class="av">CN</span><div><b>Client name</b><span>Company · Role</span></div></div></figure>
-            <figure class="card quote reveal" style="margin:0"><span class="ph">Placeholder</span><p>“A short quote about technical quality and results goes here.”</p><div class="who"><span class="av">CN</span><div><b>Client name</b><span>Company · Role</span></div></div></figure>
+          <div class="sec-head reveal"><p class="kicker">Client feedback</p><h2>Testimonials</h2><p class="lead">What clients say about working with me.</p></div>
+          <div class="quote-grid" id="quoteGrid" aria-busy="true">
+            <figure class="card quote" style="margin:0" aria-hidden="true"><div class="sk sk-l"></div><div class="sk sk-l"></div><div class="sk sk-s"></div></figure>
+            <figure class="card quote" style="margin:0" aria-hidden="true"><div class="sk sk-l"></div><div class="sk sk-l"></div><div class="sk sk-s"></div></figure>
+            <figure class="card quote" style="margin:0" aria-hidden="true"><div class="sk sk-l"></div><div class="sk sk-l"></div><div class="sk sk-s"></div></figure>
           </div>
         </div>
       </section>
@@ -693,7 +695,7 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
   }
   function spy(){
     var y = pages.scrollTop + 120, cur = sections[0] ? sections[0].id : "";
-    sections.forEach(function(s){ if (s.offsetTop <= y) cur = s.id; });
+    sections.forEach(function(s){ if (!s.hidden && s.offsetTop <= y) cur = s.id; });
     if (cur) setActive(cur);
   }
   pages.addEventListener("scroll", spy, { passive: true });
@@ -799,21 +801,28 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
     return '<figure class="card quote reveal" style="margin:0"><p>\u201C' + esc(t.quote) + '\u201D</p>' +
       '<div class="who"><span class="av">' + esc(initials) + '</span><div><b>' + esc(t.author) + '</b><span>' + esc(t.company) + '</span></div></div>' + link + '</figure>';
   }
-  function loadTestimonials(){
+  function renderTestimonials(list){
     var grid = $("#quoteGrid");
-    if (!grid || typeof fetch !== "function") return;
+    grid.innerHTML = list.map(quoteCard).join("");
+    grid.removeAttribute("aria-busy");
+    grid.querySelectorAll(".reveal").forEach(function(el){ if (reduce) el.classList.add("in"); else io.observe(el); });
+  }
+  function hideTestimonials(){
+    $("#testimonials").hidden = true;
+    var nav = $('.nav[data-go="testimonials"]'); if (nav) nav.hidden = true;
+  }
+  function loadTestimonials(){
+    if (typeof fetch !== "function") return hideTestimonials();
     var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 8000) : null;
     fetch(TESTIMONIALS_URL, { headers: { "Accept": "application/json" }, signal: ctrl ? ctrl.signal : undefined })
       .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function(data){
         var list = Array.isArray(data) ? data : (data && Array.isArray(data.results) ? data.results : []);
-        if (!list.length) return;
-        grid.innerHTML = list.map(quoteCard).join("");
-        grid.querySelectorAll(".reveal").forEach(function(el){ if (reduce) el.classList.add("in"); else io.observe(el); });
-        $("#testiLead").textContent = "What clients say about working with me.";
+        if (!list.length) return hideTestimonials();
+        renderTestimonials(list);
       })
-      .catch(function(){ /* API unreachable: keep the placeholder cards */ })
+      .catch(hideTestimonials)
       .then(function(){ if (timer) clearTimeout(timer); });
   }
   loadTestimonials();
@@ -881,7 +890,7 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
   var spot = $("#spot"), spotIn = $("#spotInput"), spotList = $("#spotList"), spotIdx = 0, spotItems = [];
   function spotCatalog(){
     var list = [];
-    sections.forEach(function(s){ list.push({ g: "Sections", t: s.getAttribute("data-title"), k: "", run: function(){ goTo(s.id); } }); });
+    sections.forEach(function(s){ if (!s.hidden) list.push({ g: "Sections", t: s.getAttribute("data-title"), k: "", run: function(){ goTo(s.id); } }); });
     allProjects().forEach(function(p){ list.push({ g: "Projects", t: p.title, k: p.featured ? "Featured" : "", run: function(){ goTo("projects"); } }); });
     list.push({ g: "Actions", t: "Download CV", k: "", run: downloadCV });
     list.push({ g: "Actions", t: "Switch appearance", k: "", run: toggleTheme });
