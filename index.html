@@ -43,6 +43,7 @@
   --shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.07);--win-shadow:0 0 0 1px rgba(0,0,0,.12),0 24px 70px rgba(40,50,30,.28);color-scheme:light}
 
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{height:100%;margin:0;overflow:hidden}
 body{background:var(--desk);color:var(--text-primary);font-family:var(--font-sans);font-size:.9375rem;line-height:1.6;-webkit-font-smoothing:antialiased;font-synthesis:none;letter-spacing:0}
 h1,h2,h3,p{margin-block-start:0}
@@ -471,10 +472,13 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
         <div class="wrap">
           <div class="sec-head reveal"><p class="kicker">What I've built</p><h2>Projects</h2><p class="lead">Real-world projects I've designed and developed. Filter by technology or view the featured work.</p></div>
           <div class="filters reveal" id="filters" role="group" aria-label="Filter projects"></div>
-          <div class="proj-grid" id="projectsGrid"></div>
+          <div class="proj-grid" id="projectsGrid" aria-busy="true">
+            <article class="card proj" aria-hidden="true"><div class="proj-media loading"></div><div class="proj-body"><div class="sk sk-l"></div><div class="sk sk-l"></div><div class="sk sk-s"></div></div></article>
+            <article class="card proj" aria-hidden="true"><div class="proj-media loading"></div><div class="proj-body"><div class="sk sk-l"></div><div class="sk sk-l"></div><div class="sk sk-s"></div></div></article>
+            <article class="card proj" aria-hidden="true"><div class="proj-media loading"></div><div class="proj-body"><div class="sk sk-l"></div><div class="sk sk-l"></div><div class="sk sk-s"></div></div></article>
+          </div>
           <div class="proj-footer reveal">
             <a class="btn" href="https://github.com/oscarnyamosi1" target="_blank" rel="noopener noreferrer">View all on GitHub</a>
-            <a class="btn" href="add-project.html">Manage projects</a>
           </div>
         </div>
       </section>
@@ -567,7 +571,7 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
             <a href="https://www.linkedin.com/in/oscar-nyamosi-475b823a7" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="9" width="4" height="12"/><circle cx="5" cy="4.5" r="2"/><path d="M10 9h4v2a3 3 0 0 1 6 0v10h-4v-8a2 2 0 0 0-4 0v8h-2z"/></svg></a>
             <a href="mailto:oscarnyamosi2@gmail.com" aria-label="Email" title="Email"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
           </div>
-          <div class="f-copy">© 2026 Oscar Nyamosi · Built by <a href="https://qweewp.vercel.app" target="_blank" rel="noopener noreferrer">Qweewp Africa</a> · <a href="add-project.html">Manage projects</a></div>
+          <div class="f-copy">© 2026 Oscar Nyamosi · Built by <a href="https://qweewp.vercel.app" target="_blank" rel="noopener noreferrer">Qweewp Africa</a></div>
         </div>
       </footer>
     </main>
@@ -597,7 +601,6 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="projects-data.js"></script>
 <script>
 (function(){
   "use strict";
@@ -715,12 +718,8 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
   }
 
   /* ---------- projects ---------- */
-  function allProjects(){
-    var extra = [];
-    try { extra = JSON.parse(store("portfolio_projects") || "[]"); } catch (e) { extra = []; }
-    var base = typeof PROJECTS_DATA !== "undefined" ? PROJECTS_DATA : [];
-    return base.concat(Array.isArray(extra) ? extra : []);
-  }
+  var projects = [];
+  function allProjects(){ return projects; }
   function projectCard(p){
     var techs = (p.technologies || []).map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("");
     var primary = p.demo || p.github || "";
@@ -794,7 +793,9 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
   $$("[data-years]").forEach(function(el){ el.textContent = yearsFreelancing; });
 
   /* ---------- testimonials from the Qweewp API ---------- */
-  var TESTIMONIALS_URL = "https://qweewp.pythonanywhere.com/api/testimonials/";
+  var API_BASE = "https://qweewp.pythonanywhere.com/api";
+  var TESTIMONIALS_URL = API_BASE + "/testimonials/";
+  var PROJECTS_URL = API_BASE + "/projects/";
   function quoteCard(t){
     var initials = String(t.author || "").split(/\s+/).filter(Boolean).map(function(w){ return w.charAt(0); }).join("").slice(0, 2).toUpperCase();
     var link = t.link ? '<div style="margin-top:12px"><a href="' + esc(t.link) + '" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-size:.8125rem;font-weight:600">Visit site</a></div>' : "";
@@ -827,8 +828,27 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
   }
   loadTestimonials();
 
-  renderFilters();
-  renderProjects("all");
+  function hideProjects(){
+    $("#projects").hidden = true;
+    $$('.nav[data-go="projects"], .dk[data-go="projects"], .f-nav a[data-go="projects"], .hero-actions a[data-go="projects"]').forEach(function(el){ el.hidden = true; });
+  }
+  function loadProjects(){
+    if (typeof fetch !== "function") return hideProjects();
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 8000) : null;
+    fetch(PROJECTS_URL, { headers: { "Accept": "application/json" }, signal: ctrl ? ctrl.signal : undefined })
+      .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(data){
+        var list = Array.isArray(data) ? data : (data && Array.isArray(data.results) ? data.results : []);
+        if (!list.length) return hideProjects();
+        projects = list;
+        renderFilters();
+        renderProjects("all");
+      })
+      .catch(hideProjects)
+      .then(function(){ if (timer) clearTimeout(timer); });
+  }
+  loadProjects();
 
   function downloadCV(){ var a = document.createElement("a"); a.href = "cv.docx"; a.download = "Oscar-Nyamosi-CV.docx"; document.body.appendChild(a); a.click(); a.remove(); }
 
@@ -836,8 +856,7 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
   var mpop = $("#mpop"), openMenu = null;
   function menuItems(name){
     if (name === "App") return [
-      { label: "Download CV", kbd: "", run: downloadCV },
-      { label: "Manage projects", run: function(){ location.href = "add-project.html"; } }
+      { label: "Download CV", kbd: "", run: downloadCV }
     ];
     if (name === "View") return [
       { label: "Toggle sidebar", kbd: "Alt S", run: toggleSide },
@@ -894,7 +913,6 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
     allProjects().forEach(function(p){ list.push({ g: "Projects", t: p.title, k: p.featured ? "Featured" : "", run: function(){ goTo("projects"); } }); });
     list.push({ g: "Actions", t: "Download CV", k: "", run: downloadCV });
     list.push({ g: "Actions", t: "Switch appearance", k: "", run: toggleTheme });
-    list.push({ g: "Actions", t: "Manage projects", k: "", run: function(){ location.href = "add-project.html"; } });
     return list;
   }
   function renderSpot(){
