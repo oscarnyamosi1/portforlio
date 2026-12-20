@@ -147,9 +147,6 @@ kbd{font:500 .6875rem var(--font-sans);padding:1px 6px;border-radius:5px;backgro
 .avatar-wrap{justify-self:center;position:relative;width:min(300px,70vw)}
 .avatar{aspect-ratio:1;border-radius:32px;overflow:hidden;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.chip-float{position:absolute;background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--r-m);padding:8px 12px;font-size:.8125rem;font-weight:600;box-shadow:var(--shadow)}
-.chip-float.a{left:-18px;top:22px}
-.chip-float.b{right:-14px;bottom:26px}
 
 /* about */
 .about{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:start}
@@ -391,15 +388,13 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
               <a class="btn" href="#contact" data-go="contact">Contact me</a>
             </div>
             <div class="stats">
-              <div class="stat"><b>3+</b><span>Years freelancing</span></div>
+              <div class="stat"><b><span data-years>4</span>+</b><span>Years freelancing</span></div>
               <div class="stat"><b>15+</b><span>Projects delivered</span></div>
               <div class="stat"><b>10+</b><span>Technologies</span></div>
             </div>
           </div>
           <div class="avatar-wrap">
             <div class="avatar"><img src="https://res.cloudinary.com/dw0l7b86h/image/upload/v1779727401/oscar_svcf8j.jpg" alt="Portrait of Oscar Nyamosi" loading="eager"></div>
-            <div class="chip-float a">Full-Stack Developer</div>
-            <div class="chip-float b">Cloud / IaaS</div>
           </div>
         </div>
       </section>
@@ -410,7 +405,7 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
           <div class="sec-head reveal"><p class="kicker">Who I am</p><h2>About me</h2></div>
           <div class="about">
             <div class="reveal">
-              <p>I'm Oscar Nyamosi, a Cloud &amp; Full-Stack Developer based in Nairobi, Kenya. With 3+ years of freelancing experience, I specialize in designing and building robust digital systems, from backend APIs to cloud-native deployments.</p>
+              <p>I'm Oscar Nyamosi, a Cloud &amp; Full-Stack Developer based in Nairobi, Kenya. With <span data-years>4</span>+ years of freelancing experience, I specialize in designing and building robust digital systems, from backend APIs to cloud-native deployments.</p>
               <p>I thrive at the intersection of software and infrastructure. Whether it's a Django-powered REST API, a React single-page application, or a Linux server automation pipeline, I bring the same level of craft and attention to detail.</p>
               <p>Currently open to freelance contracts, part-time roles, and long-term partnerships.</p>
             </div>
@@ -433,28 +428,28 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
           <div class="sec-head reveal"><p class="kicker">What I know</p><h2>Skills &amp; technologies</h2><p class="lead">A full-stack toolkit from backend APIs to cloud infrastructure.</p></div>
           <div class="skill-grid" id="skillGrid">
             <div class="card skill-card reveal"><h3>Backend development</h3>
-              <div class="skill"><div class="skill-head"><b>Django / DRF</b><em>92%</em></div><div class="bar"><i data-w="92"></i></div></div>
-              <div class="skill"><div class="skill-head"><b>Python</b><em>90%</em></div><div class="bar"><i data-w="90"></i></div></div>
-              <div class="skill"><div class="skill-head"><b>REST APIs</b><em>88%</em></div><div class="bar"><i data-w="88"></i></div></div>
-              <div class="skill"><div class="skill-head"><b>PostgreSQL / MySQL</b><em>82%</em></div><div class="bar"><i data-w="82"></i></div></div>
+              <div class="skill"><div class="skill-head"><b>Django / DRF</b><em>92%</em></div></div>
+              <div class="skill"><div class="skill-head"><b>Python</b><em>90%</em></div></div>
+              <div class="skill"><div class="skill-head"><b>REST APIs</b><em>88%</em></div></div>
+              <div class="skill"><div class="skill-head"><b>PostgreSQL / MySQL</b><em>82%</em></div></div>
             </div>
             <div class="card skill-card reveal"><h3>Frontend development</h3>
-              <div class="skill"><div class="skill-head"><b>React.js</b><em>85%</em></div><div class="bar"><i data-w="85"></i></div></div>
-              <div class="skill"><div class="skill-head"><b>JavaScript / ES6+</b><em>83%</em></div><div class="bar"><i data-w="83"></i></div></div>
-              <div class="skill"><div class="skill-head"><b>HTML5 / CSS3</b><em>90%</em></div><div class="bar"><i data-w="90"></i></div></div>
-              <div class="skill"><div class="skill-head"><b>Tailwind CSS</b><em>80%</em></div><div class="bar"><i data-w="80"></i></div></div>
+              <div class="skill"><div class="skill-head"><b>React.js</b><em>85%</em></div></div>
+              <div class="skill"><div class="skill-head"><b>JavaScript / ES6+</b><em>83%</em></div></div>
+              <div class="skill"><div class="skill-head"><b>HTML5 / CSS3</b><em>90%</em></div></div>
+              <div class="skill"><div class="skill-head"><b>Tailwind CSS</b><em>80%</em></div></div>
             </div>
             <div class="card skill-card reveal"><h3>Cloud &amp; DevOps</h3>
-              <div class="skill"><div class="skill-head"><b>Linux / Bash</b><em>88%</em></div><div class="bar"><i data-w="88"></i></div></div>
-              <div class="skill"><div class="skill-head"><b>Docker / containers</b><em>78%</em></div><div class="bar"><i data-w="78"></i></div></div>
-              <div class="skill"><div class="skill-head"><b>AWS / cloud platforms</b><em>75%</em></div><div class="bar"><i data-w="75"></i></div></div>
-              <div class="skill"><div class="skill-head"><b>Git / CI/CD</b><em>85%</em></div><div class="bar"><i data-w="85"></i></div></div>
+              <div class="skill"><div class="skill-head"><b>Linux / Bash</b><em>88%</em></div></div>
+              <div class="skill"><div class="skill-head"><b>Docker / containers</b><em>78%</em></div></div>
+              <div class="skill"><div class="skill-head"><b>AWS / cloud platforms</b><em>75%</em></div></div>
+              <div class="skill"><div class="skill-head"><b>Git / CI/CD</b><em>85%</em></div></div>
             </div>
             <div class="card skill-card reveal"><h3>Tools &amp; other</h3>
-              <div class="skill"><div class="skill-head"><b>Node.js</b><em>70%</em></div><div class="bar"><i data-w="70"></i></div></div>
-              <div class="skill"><div class="skill-head"><b>Nginx / Apache</b><em>76%</em></div><div class="bar"><i data-w="76"></i></div></div>
-              <div class="skill"><div class="skill-head"><b>Redis / Celery</b><em>72%</em></div><div class="bar"><i data-w="72"></i></div></div>
-              <div class="skill"><div class="skill-head"><b>WebSockets / Channels</b><em>68%</em></div><div class="bar"><i data-w="68"></i></div></div>
+              <div class="skill"><div class="skill-head"><b>Node.js</b><em>70%</em></div></div>
+              <div class="skill"><div class="skill-head"><b>Nginx / Apache</b><em>76%</em></div></div>
+              <div class="skill"><div class="skill-head"><b>Redis / Celery</b><em>72%</em></div></div>
+              <div class="skill"><div class="skill-head"><b>WebSockets / Channels</b><em>68%</em></div></div>
             </div>
           </div>
           <div class="skill-badges reveal">
@@ -470,11 +465,6 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
         <div class="wrap">
           <div class="sec-head reveal"><p class="kicker">What I've built</p><h2>Projects</h2><p class="lead">Real-world projects I've designed and developed. Filter by technology or view the featured work.</p></div>
           <div class="filters reveal" id="filters" role="group" aria-label="Filter projects"></div>
-          <div id="featuredWrap" class="reveal">
-            <p class="sub-title">Featured</p>
-            <div class="proj-grid" id="featuredGrid"></div>
-          </div>
-          <p class="sub-title reveal" id="allTitle">All projects</p>
           <div class="proj-grid" id="projectsGrid"></div>
           <div class="proj-footer reveal">
             <a class="btn" href="https://github.com/oscarnyamosi1" target="_blank" rel="noopener noreferrer">View all on GitHub</a>
@@ -748,17 +738,14 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
   }
   function renderProjects(filter){
     var all = allProjects();
-    var featured = all.filter(function(p){ return p.featured; });
     var list = all.filter(function(p){
       if (filter === "all") return true;
       if (filter === "featured") return !!p.featured;
       return (p.technologies || []).indexOf(filter) !== -1;
     });
-    var fw = $("#featuredWrap"), fg = $("#featuredGrid"), pg = $("#projectsGrid");
-    fw.hidden = featured.length === 0;
-    fg.innerHTML = featured.map(projectCard).join("");
+    var pg = $("#projectsGrid");
     pg.innerHTML = list.length ? list.map(projectCard).join("") : '<p class="empty">No projects match this filter.</p>';
-    bindImages(fg); bindImages(pg);
+    bindImages(pg);
   }
   function renderFilters(){
     var counts = {};
@@ -790,6 +777,10 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
     $$(".reveal").forEach(function(el){ io.observe(el); });
     $$(".skill-grid .card").forEach(function(c){ io.observe(c); });
   }
+
+  var START_YEAR = 2023;
+  var yearsFreelancing = new Date().getFullYear() - START_YEAR + 1;
+  $$("[data-years]").forEach(function(el){ el.textContent = yearsFreelancing; });
 
   renderFilters();
   renderProjects("all");
