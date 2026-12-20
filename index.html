@@ -142,7 +142,8 @@ kbd{font:500 .6875rem var(--font-sans);padding:1px 6px;border-radius:5px;backgro
 .tags li{padding:4px 10px;border-radius:var(--r-s);font-size:.8125rem;font-weight:500;background:var(--surface-muted);border:1px solid var(--border);color:var(--text-secondary)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
 .stats{display:flex;gap:32px;padding-top:24px;border-top:1px solid var(--border)}
-.stat b{display:block;font-size:1.75rem;font-weight:700;letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.2}
+.stat b{display:block;font-family:var(--font-sans);font-size:1.75rem;font-weight:700;letter-spacing:-.02em;color:var(--accent);line-height:1.2}
+[data-years]{font-family:var(--font-sans);font-weight:inherit;font-variant-numeric:normal;letter-spacing:inherit}
 .stat span{font-size:.8125rem;color:var(--text-secondary)}
 .avatar-wrap{justify-self:center;position:relative;width:min(300px,70vw)}
 .avatar{aspect-ratio:1;border-radius:32px;overflow:hidden;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
@@ -407,6 +408,9 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
             <div class="reveal">
               <p>I'm Oscar Nyamosi, a Cloud &amp; Full-Stack Developer based in Nairobi, Kenya. With <span data-years>4</span>+ years of freelancing experience, I specialize in designing and building robust digital systems, from backend APIs to cloud-native deployments.</p>
               <p>I thrive at the intersection of software and infrastructure. Whether it's a Django-powered REST API, a React single-page application, or a Linux server automation pipeline, I bring the same level of craft and attention to detail.</p>
+              <p>I've designed and delivered two school management systems: one for Kereri Girls' High School in Kisii, and another for Wang'apala Boys' High School in Kadongo.</p>
+              <p>I've also built websites and collaborated with Jimarts Kenya, Karuworks Kenya, Benkiz Caterers/Bakers, Bakes by Lewwy, and Kibali Caterers.</p>
+              <p>I'm currently working on <a href="https://kenyateachers.vercel.app" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Kenya Teaching Vacancies</a>, a platform to help Kenyan teachers find jobs the way freelancers find work.</p>
               <p>Currently open to freelance contracts, part-time roles, and long-term partnerships.</p>
             </div>
             <div class="card reveal">
@@ -428,28 +432,28 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
           <div class="sec-head reveal"><p class="kicker">What I know</p><h2>Skills &amp; technologies</h2><p class="lead">A full-stack toolkit from backend APIs to cloud infrastructure.</p></div>
           <div class="skill-grid" id="skillGrid">
             <div class="card skill-card reveal"><h3>Backend development</h3>
-              <div class="skill"><div class="skill-head"><b>Django / DRF</b><em>92%</em></div></div>
-              <div class="skill"><div class="skill-head"><b>Python</b><em>90%</em></div></div>
-              <div class="skill"><div class="skill-head"><b>REST APIs</b><em>88%</em></div></div>
-              <div class="skill"><div class="skill-head"><b>PostgreSQL / MySQL</b><em>82%</em></div></div>
+              <div class="skill"><div class="skill-head"><b>Django / DRF</b></div></div>
+              <div class="skill"><div class="skill-head"><b>Python</b></div></div>
+              <div class="skill"><div class="skill-head"><b>REST APIs</b></div></div>
+              <div class="skill"><div class="skill-head"><b>PostgreSQL / MySQL</b></div></div>
             </div>
             <div class="card skill-card reveal"><h3>Frontend development</h3>
-              <div class="skill"><div class="skill-head"><b>React.js</b><em>85%</em></div></div>
-              <div class="skill"><div class="skill-head"><b>JavaScript / ES6+</b><em>83%</em></div></div>
-              <div class="skill"><div class="skill-head"><b>HTML5 / CSS3</b><em>90%</em></div></div>
-              <div class="skill"><div class="skill-head"><b>Tailwind CSS</b><em>80%</em></div></div>
+              <div class="skill"><div class="skill-head"><b>React.js</b></div></div>
+              <div class="skill"><div class="skill-head"><b>JavaScript / ES6+</b></div></div>
+              <div class="skill"><div class="skill-head"><b>HTML5 / CSS3</b></div></div>
+              <div class="skill"><div class="skill-head"><b>Tailwind CSS</b></div></div>
             </div>
             <div class="card skill-card reveal"><h3>Cloud &amp; DevOps</h3>
-              <div class="skill"><div class="skill-head"><b>Linux / Bash</b><em>88%</em></div></div>
-              <div class="skill"><div class="skill-head"><b>Docker / containers</b><em>78%</em></div></div>
-              <div class="skill"><div class="skill-head"><b>AWS / cloud platforms</b><em>75%</em></div></div>
-              <div class="skill"><div class="skill-head"><b>Git / CI/CD</b><em>85%</em></div></div>
+              <div class="skill"><div class="skill-head"><b>Linux / Bash</b></div></div>
+              <div class="skill"><div class="skill-head"><b>Docker / containers</b></div></div>
+              <div class="skill"><div class="skill-head"><b>AWS / cloud platforms</b></div></div>
+              <div class="skill"><div class="skill-head"><b>Git / CI/CD</b></div></div>
             </div>
             <div class="card skill-card reveal"><h3>Tools &amp; other</h3>
-              <div class="skill"><div class="skill-head"><b>Node.js</b><em>70%</em></div></div>
-              <div class="skill"><div class="skill-head"><b>Nginx / Apache</b><em>76%</em></div></div>
-              <div class="skill"><div class="skill-head"><b>Redis / Celery</b><em>72%</em></div></div>
-              <div class="skill"><div class="skill-head"><b>WebSockets / Channels</b><em>68%</em></div></div>
+              <div class="skill"><div class="skill-head"><b>Node.js</b></div></div>
+              <div class="skill"><div class="skill-head"><b>Nginx / Apache</b></div></div>
+              <div class="skill"><div class="skill-head"><b>Redis / Celery</b></div></div>
+              <div class="skill"><div class="skill-head"><b>WebSockets / Channels</b></div></div>
             </div>
           </div>
           <div class="skill-badges reveal">
@@ -478,6 +482,11 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
         <div class="wrap">
           <div class="sec-head reveal"><p class="kicker">Work history</p><h2>Experience</h2><p class="lead">My professional journey and the clients I've served.</p></div>
           <ol class="timeline reveal">
+            <li class="tl-item">
+              <div class="tl-head"><span class="tl-role">Co-founder</span></div>
+              <div class="tl-org">Youthent · with James Nyokabi, Jimarts Kenya</div>
+              <p class="tl-desc">Co-founded Youthent with James Nyokabi of Jimarts Kenya. Explore the Jimarts platform at <a href="https://jimartske.vercel.app" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">jimartske.vercel.app</a>.</p>
+            </li>
             <li class="tl-item">
               <div class="tl-head"><span class="tl-role">Freelance Full-Stack Developer</span><span class="tl-date">2021 – Present</span></div>
               <div class="tl-org">Self-employed · Remote</div>
@@ -556,7 +565,7 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
             <a href="https://www.linkedin.com/in/oscar-nyamosi-475b823a7" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="9" width="4" height="12"/><circle cx="5" cy="4.5" r="2"/><path d="M10 9h4v2a3 3 0 0 1 6 0v10h-4v-8a2 2 0 0 0-4 0v8h-2z"/></svg></a>
             <a href="mailto:oscarnyamosi2@gmail.com" aria-label="Email" title="Email"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
           </div>
-          <div class="f-copy">© 2026 Oscar Nyamosi · Built in Nairobi, Kenya · <a href="add-project.html">Manage projects</a></div>
+          <div class="f-copy">© 2026 Oscar Nyamosi · Built by <a href="https://qweewp.vercel.app" target="_blank" rel="noopener noreferrer">Qweewp Africa</a> · <a href="add-project.html">Manage projects</a></div>
         </div>
       </footer>
     </main>
