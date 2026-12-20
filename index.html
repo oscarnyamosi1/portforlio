@@ -524,8 +524,8 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
       <!-- TESTIMONIALS (placeholders) -->
       <section id="testimonials" data-title="Testimonials">
         <div class="wrap">
-          <div class="sec-head reveal"><p class="kicker">Client feedback</p><h2>Testimonials</h2><p class="lead">Placeholder entries. Replace them with real client quotes before publishing.</p></div>
-          <div class="quote-grid">
+          <div class="sec-head reveal"><p class="kicker">Client feedback</p><h2>Testimonials</h2><p class="lead" id="testiLead">Placeholder entries until live testimonials load.</p></div>
+          <div class="quote-grid" id="quoteGrid">
             <figure class="card quote reveal" style="margin:0"><span class="ph">Placeholder</span><p>“A short quote about how the project was delivered goes here.”</p><div class="who"><span class="av">CN</span><div><b>Client name</b><span>Company · Role</span></div></div></figure>
             <figure class="card quote reveal" style="margin:0"><span class="ph">Placeholder</span><p>“A short quote about communication and reliability goes here.”</p><div class="who"><span class="av">CN</span><div><b>Client name</b><span>Company · Role</span></div></div></figure>
             <figure class="card quote reveal" style="margin:0"><span class="ph">Placeholder</span><p>“A short quote about technical quality and results goes here.”</p><div class="who"><span class="av">CN</span><div><b>Client name</b><span>Company · Role</span></div></div></figure>
@@ -790,6 +790,33 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
   var START_YEAR = 2023;
   var yearsFreelancing = new Date().getFullYear() - START_YEAR + 1;
   $$("[data-years]").forEach(function(el){ el.textContent = yearsFreelancing; });
+
+  /* ---------- testimonials from the Qweewp API ---------- */
+  var TESTIMONIALS_URL = "https://qweewp.pythonanywhere.com/api/testimonials/";
+  function quoteCard(t){
+    var initials = String(t.author || "").split(/\s+/).filter(Boolean).map(function(w){ return w.charAt(0); }).join("").slice(0, 2).toUpperCase();
+    var link = t.link ? '<div style="margin-top:12px"><a href="' + esc(t.link) + '" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-size:.8125rem;font-weight:600">Visit site</a></div>' : "";
+    return '<figure class="card quote reveal" style="margin:0"><p>\u201C' + esc(t.quote) + '\u201D</p>' +
+      '<div class="who"><span class="av">' + esc(initials) + '</span><div><b>' + esc(t.author) + '</b><span>' + esc(t.company) + '</span></div></div>' + link + '</figure>';
+  }
+  function loadTestimonials(){
+    var grid = $("#quoteGrid");
+    if (!grid || typeof fetch !== "function") return;
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 8000) : null;
+    fetch(TESTIMONIALS_URL, { headers: { "Accept": "application/json" }, signal: ctrl ? ctrl.signal : undefined })
+      .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(data){
+        var list = Array.isArray(data) ? data : (data && Array.isArray(data.results) ? data.results : []);
+        if (!list.length) return;
+        grid.innerHTML = list.map(quoteCard).join("");
+        grid.querySelectorAll(".reveal").forEach(function(el){ if (reduce) el.classList.add("in"); else io.observe(el); });
+        $("#testiLead").textContent = "What clients say about working with me.";
+      })
+      .catch(function(){ /* API unreachable: keep the placeholder cards */ })
+      .then(function(){ if (timer) clearTimeout(timer); });
+  }
+  loadTestimonials();
 
   renderFilters();
   renderProjects("all");
