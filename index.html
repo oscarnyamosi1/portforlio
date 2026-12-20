@@ -190,6 +190,11 @@ kbd{font:500 .6875rem var(--font-sans);padding:1px 6px;border-radius:5px;backgro
 .proj-links,.proj .badge{position:relative;z-index:2}
 .proj-links .btn{position:relative;z-index:2}
 .proj-open:focus-visible{outline:none}
+.proj-share{display:flex;gap:6px;flex-wrap:wrap;position:relative;z-index:2;margin-top:4px}
+.sb{width:34px;height:34px;border-radius:var(--r-s);border:1px solid var(--border);background:var(--surface-muted);display:grid;place-items:center;color:var(--text-secondary);padding:0;text-decoration:none}
+.sb:hover{color:var(--accent);border-color:var(--accent)}
+.sb svg.i{width:16px;height:16px}
+.sb[hidden]{display:none!important}
 .proj:focus-within{border-color:var(--accent)}
 .proj.feat{grid-column:span 1}
 .proj-media{position:relative;aspect-ratio:16/10;background:var(--surface-muted);overflow:hidden}
@@ -615,6 +620,13 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
   function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
   var ICONS = {
+    whatsapp:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+    facebook:'<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+    x:'<path d="M4 4l16 16M20 4 4 20"/>',
+    linkedin:'<rect x="3" y="9" width="4" height="12"/><circle cx="5" cy="4.5" r="2"/><path d="M10 9h4v2a3 3 0 0 1 6 0v10h-4v-8a2 2 0 0 0-4 0v8h-2z"/>',
+    mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    link:'<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
+    share:'<path d="M12 3v12M8 7l4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',
     sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
     moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
     external:'<path d="M14 4h6v6M20 4 10 14M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
@@ -720,10 +732,52 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
   /* ---------- projects ---------- */
   var projects = [];
   function allProjects(){ return projects; }
+  var SHARE_BASE = "https://qweewp.pythonanywhere.com";
+  function shareLink(id){ return SHARE_BASE + "/share/projects/" + String(id).replace(/\D/g, "") + "/"; }
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    ta.remove(); return ok;
+  }
+  function copyLink(url){
+    var done = function(){ toast("Link copied"); };
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(url).then(done, function(){ fallbackCopy(url) ? done() : toast("Copy blocked"); });
+    }
+    fallbackCopy(url) ? done() : toast("Copy blocked");
+  }
+  function shareRow(p){
+    var url = shareLink(p.id), t = p.title || "";
+    var text = "Check out " + t + " by Oscar Nyamosi: " + url;
+    var targets = [
+      ["whatsapp", "WhatsApp", "https://wa.me/?text=" + encodeURIComponent(text)],
+      ["facebook", "Facebook", "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url)],
+      ["x", "X", "https://twitter.com/intent/tweet?text=" + encodeURIComponent(t) + "&url=" + encodeURIComponent(url)],
+      ["linkedin", "LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(url)],
+      ["mail", "Email", "mailto:?subject=" + encodeURIComponent(t) + "&body=" + encodeURIComponent(text)]
+    ];
+    var html = targets.map(function(x){
+      return '<a class="sb" href="' + esc(x[2]) + '" target="_blank" rel="noopener noreferrer" aria-label="Share on ' + x[1] + '" title="Share on ' + x[1] + '">' + icon(x[0]) + '</a>';
+    }).join("");
+    html += '<button class="sb" type="button" data-share="copy" data-url="' + esc(url) + '" aria-label="Copy link" title="Copy link">' + icon("link") + '</button>';
+    html += '<button class="sb" type="button" data-share="native" data-title="' + esc(t) + '" data-text="' + esc(text) + '" data-url="' + esc(url) + '" aria-label="More sharing options, including Instagram and TikTok" title="More options"' + (navigator.share ? '' : ' hidden') + '>' + icon("share") + '</button>';
+    return '<div class="proj-share" role="group" aria-label="Share this project">' + html + '</div>';
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("[data-share]"); if (!b) return;
+    e.preventDefault();
+    if (b.getAttribute("data-share") === "native") {
+      navigator.share({ title: b.getAttribute("data-title"), text: b.getAttribute("data-text"), url: b.getAttribute("data-url") }).catch(function(){});
+    } else {
+      copyLink(b.getAttribute("data-url"));
+    }
+  });
+
   function projectCard(p){
     var techs = (p.technologies || []).map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("");
     var primary = p.demo || p.github || "";
-    return '<article class="card proj reveal">' +
+    return '<article class="card proj reveal" id="proj-' + String(p.id).replace(/\D/g, '') + '">' +
       '<div class="proj-media loading"><img src="' + esc(p.image || FALLBACK_IMG) + '" alt="Preview of ' + esc(p.title) + '" loading="lazy" decoding="async" data-fb="' + FALLBACK_IMG + '"></div>' +
       '<div class="proj-body">' +
         '<div class="proj-head"><h3>' + (primary ? '<a class="proj-open" href="' + esc(primary) + '" target="_blank" rel="noopener noreferrer" aria-label="Open ' + esc(p.title) + '">' + esc(p.title) + '</a>' : esc(p.title)) + '</h3>' + (p.featured ? '<span class="badge">Featured</span>' : '') + '</div>' +
@@ -732,7 +786,7 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
         '<div class="proj-links">' +
           (p.github ? '<a class="btn sm" href="' + esc(p.github) + '" target="_blank" rel="noopener noreferrer">' + icon("github") + ' GitHub</a>' : '') +
           (p.demo ? '<a class="btn primary sm" href="' + esc(p.demo) + '" target="_blank" rel="noopener noreferrer">' + icon("external") + ' Live demo</a>' : '') +
-        '</div></div></article>';
+        '</div>' + shareRow(p) + '</div></article>';
   }
   function bindImages(scope){
     scope.querySelectorAll(".proj-media img").forEach(function(img){
@@ -832,6 +886,13 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
     $("#projects").hidden = true;
     $$('.nav[data-go="projects"], .dk[data-go="projects"], .f-nav a[data-go="projects"], .hero-actions a[data-go="projects"]').forEach(function(el){ el.hidden = true; });
   }
+  function focusProjectFromHash(){
+    var h = location.hash.slice(1);
+    if (h.indexOf("proj-") !== 0) return;
+    var el = document.getElementById(h); if (!el) return;
+    var top = el.getBoundingClientRect().top - pages.getBoundingClientRect().top + pages.scrollTop - 24;
+    pages.scrollTo({ top: top, behavior: reduce ? "auto" : "smooth" });
+  }
   function loadProjects(){
     if (typeof fetch !== "function") return hideProjects();
     var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -844,6 +905,7 @@ footer{padding:36px 32px 28px;border-top:1px solid var(--border);background:var(
         projects = list;
         renderFilters();
         renderProjects("all");
+        focusProjectFromHash();
       })
       .catch(hideProjects)
       .then(function(){ if (timer) clearTimeout(timer); });
